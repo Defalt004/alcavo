@@ -1,0 +1,9 @@
+{
+  "name": "Alcavo",
+  "coined": true,
+  "searched": true,
+  "queries": [
+    { "query": "\"Alcavo\" agência marketing tráfego", "date": "2026-11-19", "result": "nenhuma empresa de marketing, tráfego ou pessoa conhecida com esse nome nos primeiros resultados" }
+  ],
+  "note": "Nome provisório. Trocar quando a marca definitiva existir; aparece em app/layout.tsx, app/page.tsx e public/favicon.svg (marca)."
+}
