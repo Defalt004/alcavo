@@ -1,0 +1,233 @@
+﻿consistency  D:\Claude Projetos\ProjetoSite\out\index.html
+
+1440x900  10 screens  3 FAIL  14 WARN
+  FAIL copy-headings   h2#segmentos-h  "Para lojas virtuais, lojas físicas e ser"
+       "Para lojas virtuais, lojas físicas e serviços" names no product, part, place or section (10 headings like it; at most one brand line per page) (and 9 more like it: "Vender na loja virtual", "Trazer clientes à loja f", "Gerar contatos para serv", "Perguntas frequentes", ...)  [1440-09-copy-headings.jpg]
+       fix: name the thing in every heading: the product, a part, the place or a section noun
+  FAIL hover-move      section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(1)  "Vender na loja virtual Campanhas de catá"
+       a linked card or photo shows no change on hover (411x416): it does not lift, its photograph does not zoom, nothing darkens or draws (the page marks data-motion, but the motion layer does not reach this card); 3 of the page's linked cards and photos do the same: "Vender na loja virtual Campanh", "Trazer clientes à loja física ", "Gerar contatos para serviços F"  [1440-15-hover-move.jpg]
+       fix: every linked card and linked photo answers the pointer: give the card class="card" (or the tile its media class) so motion.css lifts it 2px and zooms its photo; hover a linked card up 2px (translateY(-2px)) and zoom its photo to 1.02-1.03 inside its frame; no rotate, no 3D tilt, no growing card
+  FAIL phone-number    header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "https://wa.me/5531993326939?text=Ol%C3%A"
+       a WhatsApp link calls a number in a real dialable format: "https://wa.me/5531993326939?text=Ol%C3%A"; a visitor can dial it and reach a stranger (and 6 more like it: div.hero-text > div.hero__text > div.btn-row > a.btn.btn--primary, div.wrap > div.grid > article.card.card--plan:nth-of-type(1) > a.btn.btn--secondary, div.wrap > div.grid > article.card.card--plan:nth-of-type(2) > a.btn.btn--primary, ...)  [1440-01-phone-number.jpg]
+       fix: drop the number and its tel: link (a "Request a call" form may stand in), unless the brief gives the number
+  WARN text-only       section#faq  "Perguntas frequentes"
+       the section is only text: no picture, icon, mock or effect in it  [1440-12-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN pricing-tiers   section#pricing > div.wrap > div.grid  "Essencial Para quem vai começar a anunci"
+       3 priced cards laid out as plans (one marked "Crescimento Para lojas q"), with no subscription to choose  [1440-10-pricing-tiers.jpg]
+       fix: plan cards only for a subscription: show rooms, dishes or goods as themselves (a photograph, what it is, its price, one action)
+  WARN copy-buttons    header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Chamar no WhatsApp"
+       "Chamar no WhatsApp" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: "Escolher plano")  [1440-02-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN section-gaps    main#top > section.hero.hero--photo / section#servicos
+       120px between these sections, -38% against the median 194px  [1440-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#pricing / section#faq
+       249px between these sections, +28% against the median 194px of gaps at a change of ground  [1440-11-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#resultados / footer#contact
+       uneven space at the edge of a band: 72px outside its edge, 122px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-13-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-credit    (the page text)
+       1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people
+       fix: confirm the library photograph shows the client's own product, place or people; otherwise replace it
+  WARN nav-labels      header.nav.nav--split > div.wrap.nav__bar > a.nav__logo  "Alcavo"
+       "Alcavo" opens a section headed "Gestão de anúncios para lojas"  [1440-03-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link  "Serviços"
+       "Serviços" opens a section headed "Anúncios no Meta, no Google e no TikTok"  [1440-04-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link  "Segmentos"
+       "Segmentos" opens a section headed "Para lojas virtuais, lojas físicas e serviços"  [1440-05-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-current     header.nav.nav--split
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-08-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN grounds         main#top > section.hero.hero--photo  "Gestão de anúncios para lojas Anúncios n"
+       4 flat grounds across the page (#1b1b1b section, #e2e2e2 section x5, #d6d6d6 section, #7d0c14 footer): three at most (the base, a surface, an inverse)  [1440-06-grounds.jpg]
+       fix: three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them
+  WARN skip-link       header.nav.nav--split > div.wrap.nav__bar > a.skip-link:nth-of-type(1)  "Pular para o conteúdo"
+       the first Tab stop is "Pular para o conteúdo", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN action-repeat   header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "chamar no whatsapp"
+       "chamar no whatsapp" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-14-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+1024x768  10 screens  0 FAIL  8 WARN
+  WARN text-only       section#faq  "Perguntas frequentes"
+       the section is only text: no picture, icon, mock or effect in it  [1024-05-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN section-gaps    section#faq / section#resultados
+       220px between these sections, +40% against the median 157px  [1024-06-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#resultados / footer#contact
+       uneven space at the edge of a band: 72px outside its edge, 121px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1024-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div.grid > a.tile.span-4:nth-of-type(2) > div.tile__media > img  "photo-m61716670-500.jpg"
+       4 photographs in more than one look: lightness from 0.17 to 0.71; saturation from 0.17 to 0.63; the odd one out is photo-m61716670-500.jpg  [1024-03-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN orphan          div.grid > article.card.card--plan:nth-of-type(3) > ul.checks > li:nth-of-type(3)  "Teste de criativos todo mês"
+       its last line holds only "mês"  [1024-04-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+  WARN nav-current     header.nav.nav--split
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1024-02-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN grounds         main#top > section.hero.hero--photo  "Gestão de anúncios para lojas Anúncios n"
+       4 flat grounds across the page (#1b1b1b section, #e2e2e2 section x5, #d6d6d6 section, #7d0c14 footer): three at most (the base, a surface, an inverse)  [1024-01-grounds.jpg]
+       fix: three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them
+  WARN action-repeat   header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "chamar no whatsapp"
+       "chamar no whatsapp" shows 2 times on the first screen at 1024px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1024-08-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+820x1180  10 screens  0 FAIL  10 WARN
+  WARN text-only       section#faq  "Perguntas frequentes"
+       the section is only text: no picture, icon, mock or effect in it  [820-06-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN section-gaps    section#servicos / section#segmentos
+       194px between these sections, -50% against the median 388px  [820-01-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#resultados / footer#contact
+       194px between these sections, -50% against the median 388px of gaps at a change of ground  [820-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#pricing / section#faq
+       uneven space at the edge of a band: 122px outside its edge, 322px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [820-05-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#resultados / footer#contact
+       uneven space at the edge of a band: 72px outside its edge, 122px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [820-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div.grid > a.tile.span-4:nth-of-type(1) > div.tile__media > img  "photo-f120365144-960.jpg"
+       5 photographs in more than one look: lightness from 0.18 to 0.69; saturation from 0.14 to 0.62; the odd one out is photo-f120365144-960.jpg  [820-02-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN orphan          div.wrap > div.grid > article.card.card--plan:nth-of-type(1) > p.price  "R$ 1.490 por mês"
+       its last line holds only "mês" (and 2 more like it: "R$ 2.890 por mês", "R$ 4.690 por mês")  [820-04-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+  WARN empty-area      section#segmentos  "Para lojas virtuais, lojas físicas e ser"
+       36% of the section is empty: 352px under its last (a.tile.span-4:nth-of-type(1)), in its 988px of rows (WARN over 35%, FAIL over 50%)  [820-03-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN empty-area      footer#contact  "Fale com a Alcavo no WhatsApp"
+       44% of the section is empty: 320px of empty rows between its content, 12% beside content that covers under half the container, in its 988px of rows (WARN over 35%, FAIL over 50%)  [820-09-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN section-air     section#segmentos  "Para lojas virtuais, lojas físicas e ser"
+       the content fills 51.8% of the section's height (612 of 1180px): 55% or more (40% WARN) (SR-3)  [820-rhythm-01-section-air.jpg]
+       fix: fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block
+
+768x1024  10 screens  5 FAIL  5 WARN
+  FAIL same-action     header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Chamar no WhatsApp"
+       "Chamar no WhatsApp" appears 3 times in different looks: 44px and 64px tall, labels at 16px and 21px  [768-01-same-action.jpg]
+       fix: draw one action the same way everywhere (only the nav copy may be one size smaller)
+  WARN text-only       section#faq  "Perguntas frequentes"
+       the section is only text: no picture, icon, mock or effect in it  [768-05-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN section-gaps    section#pricing / section#faq
+       uneven space at the edge of a band: 121px outside its edge, 72px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [768-03-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#resultados / footer#contact
+       uneven space at the edge of a band: 72px outside its edge, 121px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [768-06-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div.grid > a.tile.span-4:nth-of-type(1) > div.tile__media > img  "photo-f120365144-960.jpg"
+       5 photographs in more than one look: lightness from 0.18 to 0.69; saturation from 0.14 to 0.62; the odd one out is photo-f120365144-960.jpg  [768-02-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN orphan          div.wrap > div.grid > article.card.card--plan:nth-of-type(1) > p.price  "R$ 1.490 por mês"
+       its last line holds only "mês" (and 3 more like it: "R$ 2.890 por mês", "R$ 4.690 por mês", "Teste de criativos todo ")  [768-04-orphan.jpg]
+       fix: rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word
+  FAIL section-height  section#pricing  "Planos e preços. Todos com relatório sem"
+       the section is 1042px tall (1 screens), 18px over one screen (1024px): every section after the hero is one screen or two, 2px either way (SR-2)  [768-rhythm-01-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#faq  "Perguntas frequentesVerba, contrato, art"
+       the section starts at 5138px, 18px below the screen grid (5 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-02-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#resultados  "Resultados de clientesExemplo Espaço par"
+       the section starts at 6162px, 18px below the screen grid (6 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-03-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  footer#contact  "Fale com a Alcavo no WhatsAppConte o que"
+       the section starts at 7186px, 18px below the screen grid (7 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-04-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+
+390x844  16 screens  2 FAIL  8 WARN
+  FAIL section-gaps    main#top > section.hero.hero--photo / section#servicos
+       144px between these sections, -64% against the median 402px  [390-01-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL section-gaps    section#resultados / footer#contact
+       672px between these sections, +67% against the median 402px of gaps at a change of ground  [390-09-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN text-only       section#faq  "Perguntas frequentes"
+       the section is only text: no picture, icon, mock or effect in it  [390-06-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN cta             section#servicos  "Anúncios no Meta, no Google e no TikTok"
+       a section over 1.5 screens long with no link or button in it  [390-02-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN cta             section#resultados  "Resultados de clientes"
+       a section over 1.5 screens long with no link or button in it  [390-07-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN section-gaps    section#servicos / section#segmentos
+       540px between these sections, +34% against the median 402px  [390-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#pricing / section#faq
+       297px between these sections, -26% against the median 402px of gaps at a change of ground  [390-04-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#pricing / section#faq
+       uneven space at the edge of a band: 97px outside its edge, 200px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [390-05-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div.grid > a.tile.span-4:nth-of-type(2) > div.tile__media > img  "photo-m61716670-500.jpg"
+       3 photographs in more than one look: lightness from 0.18 to 0.69; saturation from 0.17 to 0.57; the odd one out is photo-m61716670-500.jpg  [390-03-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN section-air     section#servicos / section#segmentos
+       540px of air between the content of these two sections: 112-420px (56-560px WARN) (SR-3)  [390-rhythm-01-section-air.jpg]
+       fix: keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)
+
+first screen at 1280, 1152, 896  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  PASS hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                PASS scroll-linked          
+  PASS scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         PASS hidden-content         PASS webgl                  
+  PASS no-visual              WARN text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           FAIL same-action            PASS button-picture         
+  WARN cta                    WARN pricing-tiers          PASS copy-headline          
+  PASS copy-fact              FAIL copy-headings          WARN copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            FAIL section-gaps           PASS proximity              
+  PASS hole                   PASS links                  PASS forms                  
+  PASS photo-upscale          WARN photo-set              WARN photo-credit           
+  PASS nav-family             WARN nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        WARN orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            WARN nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            WARN grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             PASS hover                  FAIL hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  FAIL phone-number           PASS hero-screen            FAIL section-height         
+  WARN section-air            PASS one-section            PASS one-heading            
+  PASS container-edges        PASS row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           WARN empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  10 FAIL  45 WARN  (crops and report.json in D:\Claude Projetos\ProjetoSite\out\.taste-skill\consistency)

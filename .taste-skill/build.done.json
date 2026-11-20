@@ -1,0 +1,11 @@
+{
+ "page": "out/index.html",
+ "url": null,
+ "root": "out",
+ "kind": "service",
+ "category": "gestão de anúncios",
+ "primary": "Chamar no WhatsApp",
+ "rounds": 3,
+ "start": "2026-11-20T02:16:37.046Z",
+ "by": "gate.mjs --start"
+}

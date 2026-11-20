@@ -1,0 +1,27 @@
+[
+ {
+  "check": "phone-number",
+  "target": "header.nav",
+  "reason": "o cliente forneceu o próprio WhatsApp (31) 99332-6939 no briefing; o link wa.me é a ação principal da página"
+ },
+ {
+  "check": "copy-headings",
+  "target": "segmentos-h",
+  "reason": "página em PT-BR: os títulos nomeiam o serviço e as seções (lojas, planos, resultados, perguntas), mas o verificador só reconhece substantivos em inglês"
+ },
+ {
+  "check": "effect-kind",
+  "target": "(the page)",
+  "reason": "decisão do usuário em 19/11/2026 (pediu mais animação e fluidez): só a foto do hero se aproxima devagar ao rolar e uma barra de progresso de leitura no cabeçalho; nenhum texto ou card se move com a rolagem; tudo para sob reduced-motion"
+ },
+ {
+  "check": "scroll-linked",
+  "target": "img.hero__bg",
+  "reason": "decisão do usuário em 19/11/2026 (pediu mais animação e fluidez): a foto do hero se aproxima devagar ao rolar; o texto fica parado; tudo para sob reduced-motion"
+ },
+ {
+  "check": "empty-visual",
+  "target": "svg.dg-svg",
+  "reason": "falso positivo: o svg é só a camada das linhas do diagrama, atrás dos cartões HTML; o recorte do gate mostra o diagrama completo (Meta, Google, TikTok, Alcavo e relatório no WhatsApp)"
+ }
+]

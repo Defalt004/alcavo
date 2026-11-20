@@ -1,0 +1,1985 @@
+{
+ "start": "2026-11-20T02:16:37.046Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-20T02:19:20.454Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 45,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-20T02:22:16.253Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 45,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": true,
+   "decision": "block",
+   "reason": "round 2 of 3: 45 FAILs remain:"
+  },
+  {
+   "at": "2026-11-20T02:22:41.893Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "open",
+   "fails": 44,
+   "round": 3,
+   "reused": true,
+   "stopHookActive": true,
+   "decision": "block",
+   "reason": "rounds used up (3 of 3), 44 FAILs open:"
+  },
+  {
+   "at": "2026-11-20T02:22:48.780Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-11-20T02:25:50.731Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "out/index.html",
+  "url": null,
+  "root": "out",
+  "kind": "service",
+  "category": "gestão de anúncios",
+  "primary": "Chamar no WhatsApp",
+  "rounds": 3,
+  "start": "2026-11-20T02:16:37.046Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "b2d710bc0ba49b5a:0c7673aa",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "b2d710bc0ba49b5a",
+ "page": "out/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "empty-visual",
+    "where": "div.grid.grid--top > div.inc-dgbox.span-6 > div.dg > svg.dg-svg",
+    "msg": "the picture shows nothing here: 99% of it is one colour (#d6d6d6)",
+    "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-visual"
+    ],
+    "wheres": [
+     "div.grid.grid--top > div.inc-dgbox.span-6 > div.dg > svg.dg-svg"
+    ]
+   },
+   {
+    "check": "scroll-linked",
+    "where": "main#top > section.hero.hero--photo > img.hero__bg \"img: Mãos passando fita adesiva numa cai\"",
+    "msg": "moves with the scroll on a CSS scroll timeline (animation-timeline: scroll())",
+    "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-linked"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--photo > img.hero__bg \"img: Mãos passando fita adesiva numa cai\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "h2#servicos-h \"Anúncios no Meta, no Google e no TikTok\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "h2#servicos-h \"Anúncios no Meta, no Google e no TikTok\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.grid.grid--top > div.span-6:nth-of-type(1) > div.section-head > p \"O plano define as plataformas. Nós criam\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.grid.grid--top > div.span-6:nth-of-type(1) > div.section-head > p \"O plano define as plataformas. Nós criam\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(1) \"Meta Ads Todos os planos Facebook e Inst\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(1) \"Meta Ads Todos os planos Facebook e Inst\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#servicos > div.wrap > div.grid.grid--top > div.split-photo.frame--fill",
+    "msg": "starts \"rv-clip\" (1.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#servicos > div.wrap > div.grid.grid--top > div.split-photo.frame--fill"
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(2) \"Google Ads Crescimento e Escala Pesquisa\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(2) \"Google Ads Crescimento e Escala Pesquisa\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(3) \"TikTok Ads Plano Escala Vídeos curtos pa\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(3) \"TikTok Ads Plano Escala Vídeos curtos pa\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "h2#segmentos-h \"Para lojas virtuais, lojas físicas e ser\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "h2#segmentos-h \"Para lojas virtuais, lojas físicas e ser\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#segmentos > div.wrap > div.section-head > p \"Loja virtual busca venda, loja física bu\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#segmentos > div.wrap > div.section-head > p \"Loja virtual busca venda, loja física bu\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(1) \"Vender na loja virtual Campanhas de catá\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(1) \"Vender na loja virtual Campanhas de catá\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(2) \"Trazer clientes à loja física Anúncios p\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(2) \"Trazer clientes à loja física Anúncios p\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(3) \"Gerar contatos para serviços Formulários\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(3) \"Gerar contatos para serviços Formulários\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "h2#relatorio-h \"O relatório da semana\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "h2#relatorio-h \"O relatório da semana\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.grid.grid--top > div.span-5.rel-text > div.section-head > p \"Uma mensagem por semana no seu WhatsApp,\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.grid.grid--top > div.span-5.rel-text > div.section-head > p \"Uma mensagem por semana no seu WhatsApp,\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "h2#incluso-h \"Incluído em todos os planos\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "h2#incluso-h \"Incluído em todos os planos\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.grid.grid--top > div.span-6.inc-col > div.section-head > p \"O plano muda as plataformas e o número d\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.grid.grid--top > div.span-6.inc-col > div.section-head > p \"O plano muda as plataformas e o número d\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#incluso > div.wrap > div.grid.grid--top > div.inc-dgbox.span-6 \"Meta Ads Google Ads TikTok Ads Alcavo Re\"",
+    "msg": "starts \"inc-draw\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver) on path.dg-line",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#incluso > div.wrap > div.grid.grid--top > div.inc-dgbox.span-6 \"Meta Ads Google Ads TikTok Ads Alcavo Re\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "h2#planos-h \"Planos e preços. Todos com relatório sem\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "h2#planos-h \"Planos e preços. Todos com relatório sem\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(1) \"Essencial Para quem vai começar a anunci\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(1) \"Essencial Para quem vai começar a anunci\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(2) \"Crescimento Recomendado Para lojas que j\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(2) \"Crescimento Recomendado Para lojas que j\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(3) \"Escala Para marcas que anunciam em vário\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(3) \"Escala Para marcas que anunciam em vário\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "h2#perguntas-h \"Perguntas frequentes\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "h2#perguntas-h \"Perguntas frequentes\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.grid.grid--top > div.span-6 > div.section-head > p \"Verba, contrato, artes e atendimento for\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.grid.grid--top > div.span-6 > div.section-head > p \"Verba, contrato, artes e atendimento for\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(1) \"A verba dos anúncios está no preço do pl\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(1) \"A verba dos anúncios está no preço do pl\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(2) \"Preciso ter loja virtual? Não. Para loja\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(2) \"Preciso ter loja virtual? Não. Para loja\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(3) \"Vocês criam as artes e os vídeos? Escrev\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(3) \"Vocês criam as artes e os vídeos? Escrev\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(4) \"Quanto devo investir em anúncios por mês\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(4) \"Quanto devo investir em anúncios por mês\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(5) \"Atendem fora da minha cidade? Sim. O ate\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(5) \"Atendem fora da minha cidade? Sim. O ate\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(8) \"Quem cria as contas de anúncio? Se você \"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(8) \"Quem cria as contas de anúncio? Se você \""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(9) \"Como chegam os relatórios? Toda semana, \"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(9) \"Como chegam os relatórios? Toda semana, \""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(10) \"Vocês cuidam das postagens do Instagram?\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(10) \"Vocês cuidam das postagens do Instagram?\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(11) \"Posso cancelar quando quiser? Sim. Avise\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(11) \"Posso cancelar quando quiser? Sim. Avise\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "h2#resultados-h \"Resultados de clientes\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "h2#resultados-h \"Resultados de clientes\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#resultados > div.wrap > div.grid.grid--top > div.split-photo.frame--fill",
+    "msg": "starts \"rv-clip\" (1.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#resultados > div.wrap > div.grid.grid--top > div.split-photo.frame--fill"
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary \"Chamar no WhatsApp\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary \"Chamar no WhatsApp\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "h2#close-h \"Fale com a Alcavo no WhatsApp\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "h2#close-h \"Fale com a Alcavo no WhatsApp\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.closing__cta.close--type > div.section-head > p \"Conte o que você vende e quanto pensa in\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.closing__cta.close--type > div.section-head > p \"Conte o que você vende e quanto pensa in\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#segmentos-h \"Para lojas virtuais, lojas físicas e ser\"",
+    "msg": "\"Para lojas virtuais, lojas físicas e serviços\" names no product, part, place or section (18 headings like it; at most one brand line per page) (and 17 more like it: \"Vender na loja virtual\", \"Trazer clientes à loja f\", \"Gerar contatos para serv\", \"O relatório da semana\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#segmentos-h \"Para lojas virtuais, lojas físicas e ser\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#pricing / section#como-funciona",
+    "msg": "380px between these sections, +84% against the median 207px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#pricing / section#como-funciona"
+    ]
+   },
+   {
+    "check": "effect-kind",
+    "where": "(the page)",
+    "msg": "a service page (--type) moves with the scroll: scroll libraries or timelines (animation-timeline:scroll): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+    "fix": "take the scroll-driven motion off: on a place, shop or service page the page scrolls plainly and the parts sit still",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "effect-kind"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5531993326939?text=Ol%C3%A\"",
+    "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/5531993326939?text=Ol%C3%A\"; a visitor can dial it and reach a stranger (and 6 more like it: div.hero-text > div.hero__text > div.btn-row > a.btn.btn--primary, div.wrap > div.grid > article.card.card--plan:nth-of-type(1) > a.btn.btn--secondary, div.wrap > div.grid > article.card.card--plan:nth-of-type(2) > a.btn.btn--primary, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5531993326939?text=Ol%C3%A\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "section#segmentos > div.wrap > div.grid:nth-of-type(2) > a.tile.span-4:nth-of-type(1) \"Mãos enchendo de palha de papel uma caix\"",
+    "msg": "Tab stop 10, a \"Mãos enchendo de palha de papel uma caixa de papel\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "section#segmentos > div.wrap > div.grid:nth-of-type(2) > a.tile.span-4:nth-of-type(1) \"Mãos enchendo de palha de papel uma caix\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.faq__item--phone:nth-of-type(6) \"Preciso dar acesso às minhas contas? Sim\"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.faq__item--phone:nth-of-type(6) \"Preciso dar acesso às minhas contas? Sim\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.faq__item--phone:nth-of-type(7) \"Em quanto tempo aparecem os resultados? \"",
+    "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.faq__item--phone:nth-of-type(7) \"Em quanto tempo aparecem os resultados? \""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#incluso \"Incluído em todos os planos\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#incluso \"Incluído em todos os planos\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#servicos / section#segmentos",
+    "msg": "540px between these sections, +75% against the median 309px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#servicos / section#segmentos"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#resultados / footer#contact",
+    "msg": "672px between these sections, +218% against the median 211px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#resultados / footer#contact"
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#incluso section.section \"Incluído em todos os planosO pla\"",
+    "msg": "1222px, 1.45 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#incluso section.section \"Incluído em todos os planosO pla\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#como-funciona \"Da primeira conversa ao relatório semana\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#como-funciona > div.wrap.mo-pc__grid \"Da primeira conversa ao relatório semana\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Perguntas frequentes\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#como-funciona \"Da primeira conversa ao relatório semana\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pricing-tiers",
+    "where": "section#pricing > div.wrap > div.grid \"Essencial Para quem vai começar a anunci\"",
+    "msg": "3 priced cards laid out as plans (one marked \"Crescimento Recomendado \"), with no subscription to choose",
+    "fix": "plan cards only for a subscription: show rooms, dishes or goods as themselves (a photograph, what it is, its price, one action)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Chamar no WhatsApp\"",
+    "msg": "\"Chamar no WhatsApp\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Escolher plano\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--photo / section#servicos",
+    "msg": "120px between these sections, -42% against the median 207px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#como-funciona / section#faq",
+    "msg": "301px between these sections, +55% against the median 194px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / section#resultados",
+    "msg": "277px between these sections, +34% against the median 207px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#incluso / section#pricing",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 122px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#resultados / footer#contact",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 122px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "main#top > section.hero.hero--photo > img.hero__bg \"photo-f120365136-1280.jpg\"",
+    "msg": "3 photographs in more than one look: lightness from 0.32 to 0.70; the odd one out is photo-f120365136-1280.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"Alcavo\"",
+    "msg": "\"Alcavo\" opens a section headed \"Gestão de anúncios para lojas\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Serviços\"",
+    "msg": "\"Serviços\" opens a section headed \"Anúncios no Meta, no Google e no TikTok\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Como funciona\"",
+    "msg": "\"Como funciona\" opens a section headed \"Da primeira conversa ao relatório semanal\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "main#top > section.hero.hero--photo \"Gestão de anúncios para lojas Anúncios n\"",
+    "msg": "4 flat grounds across the page (#1b1b1b section, #e2e2e2 section x6, #d6d6d6 section x2, #7d0c14 footer): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"Pular para o conteúdo\"",
+    "msg": "the first Tab stop is \"Pular para o conteúdo\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"chamar no whatsapp\"",
+    "msg": "\"chamar no whatsapp\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Conversa de diagnóstico no WhatsAppVocê \"",
+    "msg": "4 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Plano de campanhaMostramos em qu\", \"Criação e publicação dos anúncio\", \"Ajustes toda semana e relatório \") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#servicos \"Anúncios no Meta, no Google e no TikTok\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#relatorio \"O relatório da semana\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#resultados \"Resultados de clientes\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "main#top > section.hero.hero--photo > img.hero__bg \"photo-f120365136-960.jpg\"",
+    "msg": "8 photographs in more than one look: lightness from 0.17 to 0.69; saturation from 0.15 to 0.56; the odd one out is photo-f120365136-960.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 159,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "scroll-reveal",
+   "where": "h2#servicos-h \"Anúncios no Meta, no Google e no TikTok\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "h2#servicos-h \"Anúncios no Meta, no Google e no TikTok\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.grid.grid--top > div.span-6:nth-of-type(1) > div.section-head > p \"O plano define as plataformas. Nós criam\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.span-6:nth-of-type(1) > div.section-head > p \"O plano define as plataformas. Nós criam\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(1) \"Meta Ads Todos os planos Facebook e Inst\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(1) \"Meta Ads Todos os planos Facebook e Inst\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#servicos > div.wrap > div.grid.grid--top > div.split-photo.frame--fill",
+   "msg": "starts \"rv-clip\" (1.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#servicos > div.wrap > div.grid.grid--top > div.split-photo.frame--fill"
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(2) \"Google Ads Crescimento e Escala Pesquisa\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(2) \"Google Ads Crescimento e Escala Pesquisa\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(3) \"TikTok Ads Plano Escala Vídeos curtos pa\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.span-6:nth-of-type(1) > ul.rows > li:nth-of-type(3) \"TikTok Ads Plano Escala Vídeos curtos pa\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "h2#segmentos-h \"Para lojas virtuais, lojas físicas e ser\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "h2#segmentos-h \"Para lojas virtuais, lojas físicas e ser\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#segmentos > div.wrap > div.section-head > p \"Loja virtual busca venda, loja física bu\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#segmentos > div.wrap > div.section-head > p \"Loja virtual busca venda, loja física bu\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(1) \"Vender na loja virtual Campanhas de catá\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(1) \"Vender na loja virtual Campanhas de catá\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(2) \"Trazer clientes à loja física Anúncios p\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(2) \"Trazer clientes à loja física Anúncios p\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(3) \"Gerar contatos para serviços Formulários\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#segmentos > div.wrap > div.grid > a.tile.span-4:nth-of-type(3) \"Gerar contatos para serviços Formulários\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "h2#relatorio-h \"O relatório da semana\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "h2#relatorio-h \"O relatório da semana\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.grid.grid--top > div.span-5.rel-text > div.section-head > p \"Uma mensagem por semana no seu WhatsApp,\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.span-5.rel-text > div.section-head > p \"Uma mensagem por semana no seu WhatsApp,\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "h2#incluso-h \"Incluído em todos os planos\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "h2#incluso-h \"Incluído em todos os planos\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.grid.grid--top > div.span-6.inc-col > div.section-head > p \"O plano muda as plataformas e o número d\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.span-6.inc-col > div.section-head > p \"O plano muda as plataformas e o número d\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#incluso > div.wrap > div.grid.grid--top > div.inc-dgbox.span-6 \"Meta Ads Google Ads TikTok Ads Alcavo Re\"",
+   "msg": "starts \"inc-draw\" (0.8 s) the moment it is scrolled into view (an IntersectionObserver) on path.dg-line",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#incluso > div.wrap > div.grid.grid--top > div.inc-dgbox.span-6 \"Meta Ads Google Ads TikTok Ads Alcavo Re\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "h2#planos-h \"Planos e preços. Todos com relatório sem\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "h2#planos-h \"Planos e preços. Todos com relatório sem\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(1) \"Essencial Para quem vai começar a anunci\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(1) \"Essencial Para quem vai começar a anunci\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(2) \"Crescimento Recomendado Para lojas que j\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(2) \"Crescimento Recomendado Para lojas que j\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(3) \"Escala Para marcas que anunciam em vário\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#pricing > div.wrap > div.grid > article.card.card--plan:nth-of-type(3) \"Escala Para marcas que anunciam em vário\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "h2#perguntas-h \"Perguntas frequentes\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "h2#perguntas-h \"Perguntas frequentes\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.grid.grid--top > div.span-6 > div.section-head > p \"Verba, contrato, artes e atendimento for\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.span-6 > div.section-head > p \"Verba, contrato, artes e atendimento for\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(1) \"A verba dos anúncios está no preço do pl\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(1) \"A verba dos anúncios está no preço do pl\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(2) \"Preciso ter loja virtual? Não. Para loja\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(2) \"Preciso ter loja virtual? Não. Para loja\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(3) \"Vocês criam as artes e os vídeos? Escrev\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(3) \"Vocês criam as artes e os vídeos? Escrev\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(4) \"Quanto devo investir em anúncios por mês\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(4) \"Quanto devo investir em anúncios por mês\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(5) \"Atendem fora da minha cidade? Sim. O ate\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(5) \"Atendem fora da minha cidade? Sim. O ate\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(8) \"Quem cria as contas de anúncio? Se você \"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(8) \"Quem cria as contas de anúncio? Se você \""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(9) \"Como chegam os relatórios? Toda semana, \"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(9) \"Como chegam os relatórios? Toda semana, \""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(10) \"Vocês cuidam das postagens do Instagram?\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(10) \"Vocês cuidam das postagens do Instagram?\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(11) \"Posso cancelar quando quiser? Sim. Avise\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.t-acc:nth-of-type(11) \"Posso cancelar quando quiser? Sim. Avise\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "h2#resultados-h \"Resultados de clientes\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "h2#resultados-h \"Resultados de clientes\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#resultados > div.wrap > div.grid.grid--top > div.split-photo.frame--fill",
+   "msg": "starts \"rv-clip\" (1.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#resultados > div.wrap > div.grid.grid--top > div.split-photo.frame--fill"
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary \"Chamar no WhatsApp\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "footer#contact > div.wrap > div.closing__cta.close--type > a.btn.btn--primary \"Chamar no WhatsApp\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "h2#close-h \"Fale com a Alcavo no WhatsApp\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "h2#close-h \"Fale com a Alcavo no WhatsApp\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.closing__cta.close--type > div.section-head > p \"Conte o que você vende e quanto pensa in\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.closing__cta.close--type > div.section-head > p \"Conte o que você vende e quanto pensa in\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#pricing / section#como-funciona",
+   "msg": "380px between these sections, +84% against the median 207px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#pricing / section#como-funciona"
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "section#segmentos > div.wrap > div.grid:nth-of-type(2) > a.tile.span-4:nth-of-type(1) \"Mãos enchendo de palha de papel uma caix\"",
+   "msg": "Tab stop 10, a \"Mãos enchendo de palha de papel uma caixa de papel\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "section#segmentos > div.wrap > div.grid:nth-of-type(2) > a.tile.span-4:nth-of-type(1) \"Mãos enchendo de palha de papel uma caix\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.faq__item--phone:nth-of-type(6) \"Preciso dar acesso às minhas contas? Sim\"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.faq__item--phone:nth-of-type(6) \"Preciso dar acesso às minhas contas? Sim\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.faq__item--phone:nth-of-type(7) \"Em quanto tempo aparecem os resultados? \"",
+   "msg": "starts \"rv-rise\" (0.5 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.faq.faq-col > div.faq__item.faq__item--phone:nth-of-type(7) \"Em quanto tempo aparecem os resultados? \""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#incluso \"Incluído em todos os planos\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#incluso \"Incluído em todos os planos\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#servicos / section#segmentos",
+   "msg": "540px between these sections, +75% against the median 309px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#servicos / section#segmentos"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#resultados / footer#contact",
+   "msg": "672px between these sections, +218% against the median 211px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#resultados / footer#contact"
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#incluso section.section \"Incluído em todos os planosO pla\"",
+   "msg": "1222px, 1.45 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#incluso section.section \"Incluído em todos os planosO pla\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "empty-visual",
+   "where": "div.grid.grid--top > div.inc-dgbox.span-6 > div.dg > svg.dg-svg",
+   "msg": "the picture shows nothing here: 99% of it is one colour (#d6d6d6)",
+   "fix": "make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-visual"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.inc-dgbox.span-6 > div.dg > svg.dg-svg"
+   ],
+   "reason": "falso positivo: o svg é só a camada das linhas do diagrama, atrás dos cartões HTML; o recorte do gate mostra o diagrama completo (Meta, Google, TikTok, Alcavo e relatório no WhatsApp)"
+  },
+  {
+   "check": "scroll-linked",
+   "where": "main#top > section.hero.hero--photo > img.hero__bg \"img: Mãos passando fita adesiva numa cai\"",
+   "msg": "moves with the scroll on a CSS scroll timeline (animation-timeline: scroll())",
+   "fix": "remove the scroll-driven motion; motion lives inside a visual as a small loop",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-linked"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--photo > img.hero__bg \"img: Mãos passando fita adesiva numa cai\""
+   ],
+   "reason": "decisão do usuário em 19/11/2026 (pediu mais animação e fluidez): a foto do hero se aproxima devagar ao rolar; o texto fica parado; tudo para sob reduced-motion"
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#segmentos-h \"Para lojas virtuais, lojas físicas e ser\"",
+   "msg": "\"Para lojas virtuais, lojas físicas e serviços\" names no product, part, place or section (18 headings like it; at most one brand line per page) (and 17 more like it: \"Vender na loja virtual\", \"Trazer clientes à loja f\", \"Gerar contatos para serv\", \"O relatório da semana\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#segmentos-h \"Para lojas virtuais, lojas físicas e ser\""
+   ],
+   "reason": "página em PT-BR: os títulos nomeiam o serviço e as seções (lojas, planos, resultados, perguntas), mas o verificador só reconhece substantivos em inglês"
+  },
+  {
+   "check": "effect-kind",
+   "where": "(the page)",
+   "msg": "a service page (--type) moves with the scroll: scroll libraries or timelines (animation-timeline:scroll): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+   "fix": "take the scroll-driven motion off: on a place, shop or service page the page scrolls plainly and the parts sit still",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "effect-kind"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "decisão do usuário em 19/11/2026 (pediu mais animação e fluidez): só a foto do hero se aproxima devagar ao rolar e uma barra de progresso de leitura no cabeçalho; nenhum texto ou card se move com a rolagem; tudo para sob reduced-motion"
+  },
+  {
+   "check": "phone-number",
+   "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5531993326939?text=Ol%C3%A\"",
+   "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/5531993326939?text=Ol%C3%A\"; a visitor can dial it and reach a stranger (and 6 more like it: div.hero-text > div.hero__text > div.btn-row > a.btn.btn--primary, div.wrap > div.grid > article.card.card--plan:nth-of-type(1) > a.btn.btn--secondary, div.wrap > div.grid > article.card.card--plan:nth-of-type(2) > a.btn.btn--primary, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"https://wa.me/5531993326939?text=Ol%C3%A\""
+   ],
+   "reason": "o cliente forneceu o próprio WhatsApp (31) 99332-6939 no briefing; o link wa.me é a ação principal da página"
+  }
+ ],
+ "warnCount": 24,
+ "at": "2026-11-20T02:22:41.897Z",
+ "session": "849ca0c3-287e-4857-b431-6a9d727dce73",
+ "openTold": true
+}

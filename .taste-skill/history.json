@@ -1,0 +1,52 @@
+{
+ "palettes": [
+  "oxblood-grey"
+ ],
+ "types": [
+  "newsreader"
+ ],
+ "dealt": [
+  "host",
+  "figtree",
+  "newsreader"
+ ],
+ "moments": [
+  {
+   "id": "word-highlight",
+   "at": "2026-11-19T23:17:13.422Z",
+   "seed": "cc6921f4"
+  }
+ ],
+ "photos": [
+  {
+   "trade": "cafe",
+   "lead": null,
+   "ids": [
+    "m61713103",
+    "m61716670"
+   ],
+   "sections": [
+    "bar",
+    "bar",
+    "hands"
+   ],
+   "seed": "jy5r81",
+   "at": "2026-11-19T23:23:04.334Z"
+  },
+  {
+   "trade": "shop",
+   "lead": null,
+   "ids": [
+    "d88",
+    "c823"
+   ],
+   "sections": [
+    "detail",
+    "detail",
+    "street"
+   ],
+   "seed": "69e60v",
+   "at": "2026-11-19T23:23:04.461Z"
+  }
+ ]
+}
