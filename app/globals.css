@@ -1,0 +1,8 @@
+/* Tailwind sem o preflight e sem varredura automática de classes.
+   O reset, a grade e os componentes vêm de public/assets/system.css (kit da skill design-taste-frontend).
+   Sem source(none), o Tailwind leria classes do kit como utilitários próprios: "start-7" (coluna 7 do kit)
+   vira "inset-inline-start: 28px" e desloca as fotos. Para usar utilitários do Tailwind, liste a pasta
+   com @source (ex.: @source "../components/ui";) e não reutilize nomes de classe do kit. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);

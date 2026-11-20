@@ -1,0 +1,237 @@
+main > .alcavo-hero {
+  display: grid;
+  align-items: center;
+  min-height: min(820px, 100svh);
+  height: auto;
+  padding-bottom: var(--s-7);
+}
+
+.alcavo-hero > .wrap > .hero__grid {
+  height: auto;
+  align-items: center;
+}
+
+.alcavo-hero .hero__text {
+  align-self: center;
+}
+
+.alcavo-hero .hero__grid > .hero__media {
+  --ly-pos: 57% 50%;
+  --ly-pos-phone: 55% 48%;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 6 / 5;
+}
+
+main > #servicos {
+  min-height: 0;
+  height: auto;
+  padding-block: clamp(36px, 6vw, 80px);
+  background: var(--surface);
+}
+
+main > #servicos .section-head {
+  margin-bottom: var(--s-5);
+}
+
+#servicos .service-platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+#servicos .service-platforms > li {
+  grid-template-columns: 1fr;
+  gap: var(--s-2);
+  align-content: start;
+  padding: var(--s-3) 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+#servicos .service-platforms .rows__value {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
+  text-align: left;
+  color: var(--muted);
+  max-width: none;
+}
+
+main > #segmentos,
+main > #pricing {
+  height: auto;
+  min-height: 0;
+}
+
+#segmentos .tile__media {
+  aspect-ratio: 8 / 5;
+}
+
+#segmentos .tile__head h3 {
+  font: var(--display-weight) clamp(1.5rem, 2.2vw, 2rem)/1.15 var(--font-display);
+}
+
+main > :is(#pricing, #relatorio) {
+  --bg: #f2f1ee;
+  --surface: #eae9e5;
+  --card: #faf9f6;
+  --ink: #30312e;
+  --muted: #575953;
+  --accent: #5d625a;
+  --accent-ink: #faf9f6;
+  --action: #444943;
+  --action-ink: #faf9f6;
+  --line: #d7d6d0;
+  --line-strong: #8b9087;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+#pricing .plan-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#pricing .plan-grid > .card {
+  grid-column: auto;
+  gap: var(--s-4);
+  background: var(--card);
+}
+
+#pricing .plan-grid > .is-featured {
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+#pricing .plan-badge {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+#pricing .checks li::before {
+  background: var(--accent);
+}
+
+#pricing .plan-icons,
+#relatorio .ic {
+  filter: saturate(0.45);
+}
+
+#pricing .plan-grid h3 {
+  hyphens: none;
+  overflow-wrap: normal;
+  font: var(--display-weight) clamp(1.5rem, 2vw, 2rem)/1.15 var(--font-display);
+}
+
+#pricing .plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+#pricing .plan-rate {
+  border-top: 1px solid var(--line);
+  padding-top: var(--s-3);
+}
+
+#pricing .plan-rate .price {
+  margin: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#pricing .plan-budget {
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+.process-number { display: none; }
+
+#contact .closing__cta h2 {
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  #pricing .plan-for {
+    min-height: 3em;
+    line-height: 1.5;
+  }
+
+  #pricing .plan-meta {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .alcavo-hero > .wrap > .hero__grid {
+    gap: var(--s-6);
+  }
+
+  .alcavo-hero .hero__text {
+    width: 100%;
+  }
+
+  .alcavo-hero .hero__grid > .hero__media {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  #pricing .plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 639px) {
+  main > .alcavo-hero {
+    min-height: 0;
+    padding-top: calc(var(--nav) + var(--s-6));
+  }
+
+  .alcavo-hero .hero__text > .btn-row {
+    margin-top: var(--s-4);
+  }
+
+  #servicos .service-platforms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  main > #como-funciona:not(.is-live) {
+    min-height: 0;
+    padding-block: var(--padt) calc(var(--padb) + var(--bar));
+  }
+
+  #como-funciona .mo-pc__steps {
+    gap: 0;
+  }
+
+  #como-funciona .mo-pc__step {
+    position: relative;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: var(--s-4) 0 var(--s-4) 46px;
+  }
+
+  #como-funciona .process-number {
+    position: absolute;
+    top: var(--s-4);
+    left: 0;
+    display: grid;
+    width: 30px;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #como-funciona .mo-pc__visual {
+    display: none;
+  }
+}

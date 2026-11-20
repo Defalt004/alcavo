@@ -1,0 +1,138 @@
+/* #incluso: "Incluído em todos os planos". Tokens de movimento da transitions-dev (motion.css: --duration-*, --ease-*).
+   Nada aqui esconde conteúdo sem script: o desenho das linhas só roda depois que o incluso-anim.tsx marca o quadro. */
+
+#incluso {
+  margin-top: var(--s-7);
+  padding: clamp(18px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  /* 11-avatar-group-hover: os valores do transitions.dev, só nesta seção */
+  --avatar-lift: -4px;
+  --avatar-dur: 320ms;
+  --avatar-scale: 1.05;
+  --avatar-falloff: 0.45;
+  --avatar-ease-in: cubic-bezier(0.22, 1, 0.36, 1);
+  --avatar-ease-out: cubic-bezier(0.34, 3.85, 0.64, 1);
+}
+
+#incluso .section-head { margin-bottom: var(--s-6); }
+#incluso-h {
+  color: var(--ink);
+  font: var(--display-weight) clamp(1.75rem, 3vw, 2.5rem)/1.1 var(--font-display);
+}
+
+/* ------------------------------------------------------------ os 6 itens */
+.inc-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s-6); row-gap: var(--s-6);
+}
+.inc-item { display: grid; gap: var(--s-3); align-content: start; justify-items: start; }
+.inc-item__ic {
+  display: block; width: 24px; height: 24px;
+  color: var(--accent);
+  transition:
+    transform var(--duration-medium) var(--ease-smooth-out),
+    box-shadow var(--duration-medium) var(--ease-smooth-out);
+}
+.inc-item__ic svg { display: block; width: 24px; height: 24px; }
+.inc-item__body { display: grid; gap: var(--s-1, 4px); }
+.inc-item__t {
+  font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; color: var(--ink);
+  transition: color var(--duration-medium) var(--ease-smooth-out);
+}
+.inc-item__body > p { color: var(--ink); font-size: var(--t-body); line-height: 1.5; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* entra em 250ms, volta em 350ms (como os hovers de #servicos e #pricing) */
+  /* nesta paleta tinta e acento são o mesmo vinho: a cor do título fica para quando a paleta mudar;
+     o que se vê é o marcador subindo 2px e a borda dele ganhando acento */
+  .inc-item:hover .inc-item__ic {
+    transform: translateY(-2px);
+    transition-duration: var(--duration-fast);
+  }
+  .inc-item:hover .inc-item__t { color: var(--accent); transition-duration: var(--duration-fast); }
+}
+
+/* ------------------------------------------------------------ o quadro do diagrama */
+.inc-dgbox {
+  position: relative; overflow: clip; border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  min-height: 340px; align-self: stretch;
+}
+.inc-dgbox > .dg { position: absolute; inset: 0; }
+/* a caixa de texto do diagrama na fonte da página; o núcleo "Alcavo" fica na tinta (vinho) do kit */
+#incluso .dg { --dg-r: var(--r-sm, 8px); }
+/* o quadro de 1280 para cima tem ar de sobra: nós maiores (o diagram.js mede os nós antes de posicionar) */
+@media (min-width: 1280px) {
+  /* mais alto que largo (H > 1,15 x W): o diagram.js desenha a fileira de plataformas em cima e o relatório embaixo;
+     nos quadros largos (tablet) o mesmo spec fica deitado, da esquerda para a direita */
+  .inc-dgbox > .dg { inset: 0 8%; width: auto; }
+  #incluso .dg { font-size: 15px; }
+  #incluso .dg-node--pill { height: 44px; padding: 0 16px 0 12px; gap: 10px; border-radius: 12px; }
+  #incluso .dg-node--pill:not(:has(.dg-ic)) { padding: 0 18px; }
+  #incluso .dg-node--pill .dg-ic { width: 22px; height: 22px; }
+  #incluso .dg-node--core-pill { height: 50px; padding: 0 24px; font-size: 16px; border-radius: 14px; }
+}
+
+/* avatar group hover nos três cartões de plataforma (o diagram.js posiciona com left/top; o transform é nosso).
+   A lista repete as propriedades do diagram.css e acrescenta transform. */
+#incluso .dg-node[data-id="meta"],
+#incluso .dg-node[data-id="google"],
+#incluso .dg-node[data-id="tiktok"] {
+  transform-origin: center;
+  transform: translateY(var(--shift, 0px)) scale(var(--scale-active, 1));
+  transition-property: opacity, border-color, box-shadow, background-color, color, transform;
+  transition-duration: 220ms, 900ms, 900ms, 900ms, 900ms, var(--avatar-dur);
+  will-change: transform;
+}
+
+/* entrada única: as linhas se desenham uma vez (~800ms), depois o atributo sai e nada mais se move */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .inc-dgbox[data-draw="run"] :is(.dg-line, .dg-lit) {
+    stroke-dasharray: 1 1;
+    animation: inc-draw calc(var(--duration-slow) * 2) var(--ease-smooth-out) both;
+    animation-delay: calc(var(--inc-i, 0) * var(--duration-micro));
+  }
+  html:not([data-motion="off"]) .inc-dgbox[data-draw="run"] .dg-port {
+    animation: inc-port var(--duration-fast) var(--ease-smooth-out) both;
+    animation-delay: calc(var(--inc-i, 0) * var(--duration-micro) + var(--duration-slow));
+  }
+  html:not([data-motion="off"]) .inc-dgbox[data-draw="run"] .dg-node {
+    animation: inc-node var(--duration-very-slow) var(--ease-smooth-out) both;
+    animation-delay: calc(var(--inc-i, 0) * var(--duration-micro));
+  }
+}
+@keyframes inc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes inc-port { from { opacity: 0; } to { opacity: 1; } }
+/* opacity e filter: não brigam com o transform do avatar hover */
+@keyframes inc-node { from { opacity: 0; filter: blur(var(--blur-medium)); } to { opacity: 1; filter: blur(0); } }
+
+/* ------------------------------------------------------------ larguras */
+/* lado a lado só a partir de 1280: abaixo disso a coluna de 420px aperta os itens, e a seção empilha como no tablet */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #incluso .inc-grid { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-6); }
+  #incluso .inc-grid > .inc-dgbox { height: auto; min-height: 340px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #incluso .inc-grid > .inc-dgbox { min-height: 340px; }
+}
+@media (max-width: 639px) {
+  .inc-list { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  .inc-item { grid-template-columns: 24px minmax(0, 1fr); }
+  /* no celular o diagrama não cabe legível: fica a fileira com os ícones reais das plataformas */
+  #incluso .inc-dgbox { display: none; }
+}
+.inc-icons { display: none; }
+@media (max-width: 639px) {
+  .inc-icons { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-5); }
+  .inc-icons .ic { --ic-s: 32px; width: 32px; height: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inc-item__ic, .inc-item__t { transition: none !important; }
+  .inc-item:hover .inc-item__ic { transform: none; }
+  #incluso .dg-node { transition: none !important; transform: none !important; }
+}

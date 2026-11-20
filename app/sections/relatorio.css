@@ -1,0 +1,249 @@
+/* RELATÓRIO DA SEMANA (#relatorio): o split e o mock da conversa de WhatsApp.
+   Cores só dos tokens do kit (--bg --surface --ink --muted --accent --line); fora deles, dois detalhes do
+   próprio WhatsApp: o balão claro da resposta do cliente e o "visto" azul.
+   Movimento: tokens da transitions-dev (motion.css); fallback no próprio var() caso a ordem mude.
+   Nada fica escondido sem JS: o estado inicial da animação só vale com [data-anim] (posto pelo script). */
+
+main > #relatorio {
+  height: auto;
+  min-height: 0;
+  padding-block: clamp(64px, 8vw, 128px) calc(clamp(56px, 7vw, 112px) + var(--bar));
+  --rel-paper: var(--card);                                    /* janela e balões recebidos */
+  --rel-ground: var(--bg);                                     /* fundo da conversa */
+  --rel-text: var(--ink);                                      /* texto do app */
+  --rel-meta: var(--muted);
+  --rel-out: #e5ebe1;                                          /* balão enviado, claro (detalhe do WhatsApp) */
+  --rel-read: #557681;                                         /* "visto" azul */
+  --rel-typing: 250ms;                                         /* "digitando…" antes do primeiro balão */
+  --rel-step: 150ms;                                           /* intervalo entre balões (cadência de chat) */
+}
+
+#relatorio .rel-grid { align-items: center; }
+
+/* ------------------------------------------------------------ coluna de texto */
+.rel-list { list-style: none; margin: 0; padding: 0; display: grid; max-width: 46ch; }
+.rel-list li { display: grid; gap: 2px; padding: var(--s-4) 0; border-top: 1px solid var(--line); font-size: var(--t-body); line-height: 1.5; color: var(--ink); }
+.rel-list li:last-child { border-bottom: 1px solid var(--line); }
+.rel-list strong { font-weight: 500; }
+
+/* ------------------------------------------------------------ o painel do mock */
+.rel-stage {
+  position: relative; margin: 0;
+  display: flex; flex-direction: column; gap: var(--s-4);
+  padding: clamp(14px, 2vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+@media (max-width: 1023px) {
+  /* Empilhado, o bloco cresce com o conteúdo, sem altura fixa do kit. */
+  #relatorio .rel-grid { row-gap: var(--s-7); }
+}
+@media (max-width: 639px) {
+  .rel-stage { gap: var(--s-3); }
+}
+.rel-stage__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex: none; }
+.rel-stage__app { display: inline-flex; align-items: center; gap: var(--s-2); font: 500 var(--t-small)/1 var(--font-text); color: var(--ink); }
+.rel-stage__app .ic { --ic-s: 20px; width: 20px; }
+
+/* ------------------------------------------------------------ a janela (celular sóbrio) */
+.rel-phone {
+  flex: none; align-self: center; width: min(100%, 410px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--rel-paper); color: var(--rel-text);
+  border-radius: var(--r-lg); border: 1px solid var(--line);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--ink) 8%, transparent),
+              0 24px 48px -28px color-mix(in oklab, var(--ink) 40%, transparent);
+  font: 400 14px/20px var(--font-text); letter-spacing: 0;
+}
+
+.rel-phone__head {
+  flex: none; display: flex; align-items: center; gap: var(--s-2);
+  height: 60px; padding: 0 var(--s-4) 0 var(--s-2); border-bottom: 1px solid var(--line);
+}
+.rel-phone__back { width: 18px; height: 18px; fill: none; stroke: var(--rel-meta); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rel-phone__av {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; flex: none;
+  background: var(--accent);
+}
+.rel-phone__av .mark { width: 18px; height: 18px; background: var(--accent-ink); }
+.rel-phone__who { display: grid; gap: 1px; min-width: 0; }
+.rel-phone__name { font-weight: 500; font-size: 15px; line-height: 20px; }
+/* "online" e "digitando…" no mesmo lugar: o rótulo troca por opacidade, sem mexer no layout */
+.rel-phone__status { display: grid; font-size: 12px; line-height: 16px; color: var(--rel-meta); }
+.rel-phone__status > * { grid-area: 1 / 1; transition: opacity var(--duration-quick, 150ms) var(--ease-in-out, ease-in-out); }
+/* um sai, depois o outro entra (nunca os dois meio visíveis): quem aparece espera o --duration-quick */
+.rel-phone__on { transition-delay: var(--duration-quick, 150ms); }
+.rel-phone__typing-label { opacity: 0; visibility: hidden; transition-delay: 0ms; }
+.rel-phone.is-typing .rel-phone__on { opacity: 0; visibility: hidden; transition-delay: 0ms; }
+.rel-phone.is-typing .rel-phone__typing-label { opacity: 1; visibility: visible; transition-delay: var(--duration-quick, 150ms); }
+.rel-phone__status > * { transition-property: opacity, visibility; }
+
+/* a conversa fica presa ao pé (como no app): numa tela baixa, o que sai é o topo, nunca a resposta */
+.rel-phone__body {
+  flex: 1 1 auto; min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: var(--rel-ground);
+}
+.rel-thread { position: relative; display: flex; flex-direction: column; gap: 6px; padding: var(--s-3) var(--s-3) var(--s-4); }
+.rel-day {
+  align-self: center; margin-bottom: var(--s-1); padding: 2px 10px; border-radius: 999px;
+  background: var(--rel-paper); font-size: 12px; line-height: 18px; color: var(--accent);
+}
+
+#relatorio .rel-day[data-placeholder] {
+  outline: 1px solid var(--line);
+  outline-offset: 0;
+}
+
+/* ------------------------------------------------------------ balões */
+.rel-msg {
+  position: relative; margin: 0; max-width: 86%; padding: 6px 10px 6px;
+  border-radius: 12px; font-size: 14px; line-height: 20px; color: var(--rel-text);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 10%, transparent);
+}
+.rel-msg b { font-weight: 500; }
+.rel-msg--in { align-self: flex-start; background: var(--rel-paper); border-top-left-radius: 4px; }
+.rel-msg--out { align-self: flex-end; background: var(--rel-out); border-top-right-radius: 4px; }
+.rel-msg + .rel-msg--in { border-top-left-radius: 12px; }
+.rel-msg--in + .rel-msg--out { margin-top: var(--s-2); }
+
+.rel-msg--decision {
+  border-inline-start: 2px solid var(--accent);
+  width: 86%;
+}
+
+.rel-msg--decision b {
+  display: block;
+  color: var(--accent);
+}
+
+.rel-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-2);
+}
+
+.rel-highlights button {
+  min-height: 44px;
+  padding-inline: var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--ink);
+  font: 500 var(--t-small)/1.2 var(--font-text);
+  cursor: pointer;
+}
+
+.rel-highlights button[aria-pressed="true"] {
+  background: var(--card);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+@media (scripting: none) {
+  .rel-highlights { display: none; }
+}
+
+.rel-stage:has([aria-controls="relatorio-mudanca"][aria-pressed="true"]) #relatorio-mudanca,
+.rel-stage:has([aria-controls="relatorio-proximo"][aria-pressed="true"]) #relatorio-proximo {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: color-mix(in oklab, var(--accent) 8%, var(--rel-paper));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rel-highlights button, .rel-phone:not([data-anim]) .rel-msg--decision {
+    transition: background-color var(--duration-quick, 150ms) var(--ease-in-out, ease-in-out);
+  }
+  html:not([data-motion="off"]) .rel-phone[data-anim].is-done .rel-msg--decision {
+    transition: background-color var(--duration-quick, 150ms) var(--ease-in-out, ease-in-out);
+  }
+}
+/* a hora fica no canto do balão, na linha do texto quando cabe */
+.rel-time {
+  float: right; display: inline-flex; align-items: center; gap: 3px;
+  margin: 6px 0 -4px var(--s-3); font-size: 12px; line-height: 14px; color: var(--rel-meta);
+}
+.rel-ticks {
+  width: 17px; height: 12px; fill: none; stroke: var(--rel-read); stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke var(--duration-fast, 250ms) var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* o relatório: o balão maior, com o título no acento (o único acento do mock) */
+.rel-report { width: 86%; padding: 10px 12px 8px; }
+@media (max-width: 639px) { .rel-msg { max-width: 100%; } .rel-report, .rel-msg--decision { width: 100%; } }
+.rel-report p { margin: 0; }
+.rel-report__title { font-weight: 500; color: var(--accent); }
+.rel-report__period { font-size: 12px; line-height: 16px; color: var(--rel-meta); }
+.rel-report .rel-report__label {
+  margin-top: var(--s-3); padding-top: var(--s-2); border-top: 1px solid var(--line);
+  font-size: 12px; line-height: 16px; font-weight: 500; color: var(--rel-meta);
+}
+.rel-report__spend { display: grid; gap: 2px; margin-top: var(--s-1); }
+.rel-report__spend li { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: var(--s-2); }
+.rel-report__spend .ic { --ic-s: 14px; width: 14px; }
+.rel-report__spend b, .rel-report__ads td { font-weight: 500; font-variant-numeric: tabular-nums; }
+.rel-report__ads { width: 100%; margin-top: var(--s-1); border-collapse: collapse; font-size: 13px; line-height: 20px; }
+.rel-report__ads th, .rel-report__ads td { padding: 0; text-align: right; }
+.rel-report__ads th:first-child { text-align: left; font-weight: 400; }
+.rel-report__ads thead th { font-size: 12px; line-height: 18px; font-weight: 400; color: var(--rel-meta); }
+.rel-report__ads :is(th, td):not(:first-child) { padding-left: var(--s-3); }
+.rel-report > .rel-time { margin-top: var(--s-1); }
+
+/* "digitando…": um balão de três pontos no lugar do primeiro balão (o script põe o top) */
+.rel-typing {
+  position: absolute; left: var(--s-3); top: 0; display: none; align-items: center; gap: 4px;
+  height: 32px; padding: 0 12px; border-radius: 12px; border-top-left-radius: 4px;
+  background: var(--rel-paper); box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 10%, transparent);
+}
+.rel-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--rel-meta); }
+
+/* ------------------------------------------------------------ campo de mensagem (sem função) */
+.rel-phone__input { flex: none; display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3) var(--s-3); background: var(--rel-ground); }
+.rel-phone__field {
+  flex: 1; height: 40px; display: flex; align-items: center; padding: 0 var(--s-4); border-radius: 999px;
+  background: var(--rel-paper); font-size: 14px; color: var(--rel-meta);
+}
+.rel-phone__mic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none; background: var(--ink); }
+.rel-phone__mic svg { width: 16px; height: 16px; fill: none; stroke: var(--accent-ink); stroke-width: 1.5; stroke-linecap: round; }
+
+/* ------------------------------------------------------------ entrada (18-texts-reveal + digitando)
+   Só com [data-anim], que o relatorio-anim.tsx põe quando há movimento e o mock ainda está fora da tela. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .rel-phone[data-anim] .rel-msg {
+    opacity: 0;
+    translate: 0 var(--distance-medium, 12px);
+    filter: blur(var(--blur-medium, 3px));
+    transition:
+      opacity var(--duration-very-slow, 500ms) var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      translate var(--duration-very-slow, 500ms) var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      filter var(--duration-very-slow, 500ms) var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+  html:not([data-motion="off"]) .rel-phone[data-anim] .rel-msg.is-in { opacity: 1; translate: 0 0; filter: blur(0); }
+  html:not([data-motion="off"]) .rel-phone[data-anim]:not(.is-read) .rel-ticks { stroke: var(--rel-meta); }
+
+  .rel-phone[data-anim] .rel-typing {
+    display: flex; opacity: 0; translate: 0 var(--distance-micro, 4px);
+    transition:
+      opacity var(--duration-quick, 150ms) var(--ease-in-out, ease-in-out),
+      translate var(--duration-quick, 150ms) var(--ease-in-out, ease-in-out);
+  }
+  .rel-phone[data-anim].is-typing .rel-typing { opacity: 1; translate: 0 0; }
+  .rel-phone[data-anim].is-typing .rel-typing i { animation: rel-dot 900ms ease-in-out infinite; }
+  .rel-phone[data-anim].is-typing .rel-typing i:nth-child(2) { animation-delay: 150ms; }
+  .rel-phone[data-anim].is-typing .rel-typing i:nth-child(3) { animation-delay: 300ms; }
+  .rel-phone[data-anim].is-done .rel-typing { display: none; }
+}
+@keyframes rel-dot {
+  0%, 60%, 100% { transform: none; opacity: 0.45; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rel-msg, .rel-ticks, .rel-phone__status > * { transition: none !important; }
+  .rel-msg { opacity: 1 !important; translate: none !important; filter: none !important; }
+  .rel-typing { display: none !important; }
+}

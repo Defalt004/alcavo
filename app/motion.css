@@ -1,0 +1,241 @@
+/* Camada de movimento extra (pedido do usuário em 19/11/2026: "mais animações e mais fluidez").
+   Tokens da transitions-dev (_root.css). Tudo fica parado sob prefers-reduced-motion e sem script:
+   nada aqui esconde conteúdo antes de o motion-extras.tsx marcar o elemento. */
+:root {
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --distance-medium: 12px;
+  --blur-medium: 3px;
+
+  /* accordion (21-accordion) */
+  --acc-expand: 250ms;
+  --acc-collapse: 250ms;
+  --acc-chevron: 250ms;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* learn more (24-learn-more-hover) */
+  --learn-shift: 2px;
+  --learn-spread: 8deg;
+  --learn-in: 350ms;
+  --learn-out: 350ms;
+  --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* texts reveal (18-texts-reveal), aplicado às seções */
+  --stagger-dur: 500ms;
+  --stagger-distance: 12px;
+  --stagger-blur: 3px;
+  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------ rolagem suave até as âncoras */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) { scroll-behavior: smooth; }
+}
+html { scroll-padding-top: calc(var(--nav, 64px) + 8px); }
+
+/* ------------------------------------------------------------ cabeçalho: sombra ao rolar, recolhe ao descer */
+.nav {
+  transition:
+    transform var(--duration-fast) var(--ease-smooth-out),
+    box-shadow var(--duration-medium) var(--ease-smooth-out),
+    border-color var(--duration-medium) var(--ease-smooth-out);
+}
+.nav[data-scrolled="true"] {
+  border-bottom-color: transparent;
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 10%, transparent),
+              0 8px 24px -12px color-mix(in oklab, var(--ink) 22%, transparent);
+}
+.nav[data-hidden="true"]:not(.is-open, :focus-within) {
+  transform: translateY(calc(-100% - 2px));
+  box-shadow: none;
+}
+
+/* barra de progresso de leitura: uma linha vinho no pé do cabeçalho */
+.nav-progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-progress { animation: nav-progress linear both; animation-timeline: scroll(root block); }
+  }
+}
+@keyframes nav-progress { to { transform: scaleX(1); } }
+
+/* indicador da seção atual (mesma ideia do 16-tabs-sliding): desliza entre os links */
+.nav__links { position: relative; }
+.nav-ind {
+  position: absolute; left: 0; bottom: 12px; height: 2px; width: 0; border-radius: 2px;
+  background: var(--accent); opacity: 0; pointer-events: none;
+  transition:
+    transform var(--duration-fast) var(--ease-smooth-out),
+    width var(--duration-fast) var(--ease-smooth-out),
+    opacity var(--duration-quick) ease-out;
+}
+.nav-ind.is-on { opacity: 1; }
+.nav-ind.is-jump { transition: none; }
+.nav__link.is-current { color: var(--accent); }
+@media (max-width: 1023px) { .nav-ind { display: none; } }
+
+/* ------------------------------------------------------------ hero: a foto se aproxima devagar ao rolar */
+.hero--photo { overflow: clip; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="off"]) .hero--photo .hero__bg {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+  }
+}
+@keyframes hero-drift { from { transform: scale(1) translateY(0); } to { transform: scale(1.08) translateY(4%); } }
+
+/* ------------------------------------------------------------ entradas ao rolar (18-texts-reveal em cascata) */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) [data-rv]:not(.is-shown) { opacity: 0; }
+  html:not([data-motion="off"]) [data-rv].is-shown {
+    animation: rv-rise var(--stagger-dur) var(--stagger-ease) both;
+    animation-delay: calc(var(--rv-i, 0) * var(--rv-step, 60ms));
+  }
+  html:not([data-motion="off"]) [data-rv].rv-now { animation: none !important; opacity: 1; }
+  html:not([data-motion="off"]) [data-rv="clip"].is-shown {
+    animation: rv-clip 1100ms var(--ease-smooth-out) both;
+    animation-delay: calc(var(--rv-i, 0) * var(--rv-step, 60ms));
+  }
+  html:not([data-motion="off"]) [data-rv="clip"].is-shown > img {
+    animation: rv-settle 1400ms var(--ease-smooth-out) both;
+    animation-delay: calc(var(--rv-i, 0) * var(--rv-step, 60ms));
+  }
+}
+/* translate/opacity/filter: não brigam com o transform do hover do kit */
+@keyframes rv-rise {
+  from { opacity: 0; translate: 0 var(--stagger-distance); filter: blur(var(--stagger-blur)); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+@keyframes rv-clip {
+  from { opacity: 1; clip-path: inset(12% 6% 12% 6% round var(--r-lg)); }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round var(--r-lg)); }
+}
+@keyframes rv-settle { from { scale: 1.08; } to { scale: 1; } }
+
+/* ------------------------------------------------------------ segmentos: seta "learn more" (24-learn-more-hover) */
+.tile .t-learn {
+  display: inline-flex; align-items: center; gap: 2px; margin-top: auto;
+  font-weight: 500; color: var(--accent);
+}
+.t-learn-chevron {
+  display: inline-flex;
+  transform: translateX(0);
+  transition: transform var(--learn-out) var(--learn-ease);
+}
+.t-learn-chevron svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.t-learn-arm {
+  transform-box: view-box;
+  transform-origin: 10px 8px;
+  vector-effect: non-scaling-stroke;
+  transition: transform var(--learn-out) var(--learn-ease);
+}
+@media (hover: hover) {
+  .tile:hover .t-learn-chevron, .t-learn:hover .t-learn-chevron { transform: translateX(var(--learn-shift)); transition-duration: var(--learn-in); }
+  .tile:hover .t-learn-arm, .t-learn:hover .t-learn-arm { transition-duration: var(--learn-in); }
+  .tile:hover .t-learn-arm-top, .t-learn:hover .t-learn-arm-top { transform: rotate(var(--learn-spread)); }
+  .tile:hover .t-learn-arm-bot, .t-learn:hover .t-learn-arm-bot { transform: rotate(calc(var(--learn-spread) * -1)); }
+}
+
+/* ------------------------------------------------------------ serviços: a linha responde ao ponteiro */
+#servicos .rows > li .ic { transition: transform var(--duration-medium) var(--ease-smooth-out); }
+#servicos .rows > li .svc__name { transition: translate var(--duration-medium) var(--ease-smooth-out); }
+@media (hover: hover) {
+  #servicos .rows > li:hover .ic { transform: scale(1.12) rotate(-4deg); transition-duration: var(--duration-fast); transition-timing-function: var(--ease-bounce); }
+  #servicos .rows > li:hover .svc__name { translate: 4px 0; transition-duration: var(--duration-fast); }
+}
+
+/* ------------------------------------------------------------ planos: o card sobe e a borda ganha tinta */
+#pricing .card--plan {
+  transition:
+    transform var(--duration-medium) var(--ease-smooth-out),
+    box-shadow var(--duration-medium) var(--ease-smooth-out),
+    border-color var(--duration-medium) var(--ease-smooth-out);
+}
+#pricing .card--plan .plan-icons .ic { transition: transform var(--duration-medium) var(--ease-smooth-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #pricing .card--plan:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+    box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--ink) 45%, transparent);
+    transition-duration: var(--duration-fast);
+  }
+  #pricing .card--plan:hover .plan-icons .ic { transform: translateY(-2px); transition-timing-function: var(--ease-bounce); }
+  #pricing .card--plan:hover .plan-icons .ic:nth-child(2) { transition-delay: var(--duration-stagger); }
+  #pricing .card--plan:hover .plan-icons .ic:nth-child(3) { transition-delay: calc(var(--duration-stagger) * 2); }
+}
+.plan-badge {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-3); border-radius: 999px;
+  font: 500 var(--t-label)/1 var(--font-text); background: var(--accent); color: var(--accent-ink);
+}
+
+/* ------------------------------------------------------------ perguntas: accordion (21-accordion) */
+.faq > .faq__item.t-acc { gap: 0; }
+.faq .t-acc > h3 { margin: 0; }
+.t-acc-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink);
+  font: 500 var(--t-lead)/1.4 var(--font-text); text-align: left; cursor: pointer;
+  transition: color var(--duration-quick) ease-out;
+}
+@media (hover: hover) { .t-acc-head:hover { color: var(--accent); } }
+.t-acc-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); }
+/* a seta é um ::after (máscara), alinhada à primeira linha da pergunta: a pergunta quebrada fica numa só margem */
+.t-acc-head { align-items: flex-start; padding-block: 10px; }
+.t-acc-head::after {
+  content: ""; flex: none; width: 16px; height: 16px; margin-top: 0.2em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  transform: scaleY(1); transform-origin: center;
+  transition: transform var(--acc-chevron) var(--acc-ease);
+}
+.t-acc[data-open="true"] .t-acc-head::after { transform: scaleY(-1); }
+.t-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--acc-collapse) var(--acc-ease);
+}
+.t-acc[data-open="true"] .t-acc-panel {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--acc-expand) var(--acc-ease);
+}
+.t-acc-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    opacity var(--acc-collapse) var(--acc-ease),
+    filter var(--acc-collapse) var(--acc-ease);
+}
+.t-acc-panel-inner > p { padding-top: var(--s-2); }
+/* onze perguntas numa tela do desktop: linhas mais justas */
+@media (min-width: 1024px) { #faq .faq > .faq__item.t-acc { padding-block: var(--s-2); } }
+.t-acc[data-open="true"] .t-acc-panel-inner {
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity var(--acc-expand) var(--acc-ease),
+    filter var(--acc-expand) var(--acc-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-acc-panel, .t-acc-panel-inner, .t-acc-head::after,
+  .t-learn-chevron, .t-learn-arm,
+  .nav, .nav-ind, #pricing .card--plan, #servicos .rows > li * { transition: none !important; }
+  .nav[data-hidden="true"] { transform: none; }
+}
