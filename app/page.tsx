@@ -162,13 +162,12 @@ const faq = [
 ];
 
 function photo(id: string, sizes: string) {
-  const big = id === "f120365136" ? `${id}-1280` : id;
   return {
-    src: `/assets/img/photo-${big}.jpg`,
+    src: `/assets/img/photo-${id}.webp`,
     // as duas fotos de divisão têm também 750 px (gerado localmente), para o celular sem esticar nem pesar
-    srcSet: `/assets/img/photo-${id}-500.jpg 500w, ${
-      ["f69023035", "f61684225"].includes(id) ? `/assets/img/photo-${id}-750.jpg 750w, ` : ""
-    }/assets/img/photo-${id}-960.jpg 960w, /assets/img/photo-${big}.jpg 1280w`,
+    srcSet: `/assets/img/photo-${id}-500.webp 500w, ${
+      ["f69023035", "f61684225"].includes(id) ? `/assets/img/photo-${id}-750.webp 750w, ` : ""
+    }/assets/img/photo-${id}-960.webp 960w, /assets/img/photo-${id}.webp 1280w`,
     sizes,
     width: 1280,
     height: 853,
