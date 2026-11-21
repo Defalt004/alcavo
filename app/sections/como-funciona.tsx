@@ -13,8 +13,8 @@ type Vars = CSSProperties & Record<`--${string}`, string>;
 
 function photo(id: string, sizes: string) {
   return {
-    src: `/assets/img/photo-${id}.jpg`,
-    srcSet: `/assets/img/photo-${id}-500.jpg 500w, /assets/img/photo-${id}-960.jpg 960w, /assets/img/photo-${id}.jpg 1280w`,
+    src: `/assets/img/photo-${id}.webp`,
+    srcSet: `/assets/img/photo-${id}-500.webp 500w, /assets/img/photo-${id}-960.webp 960w, /assets/img/photo-${id}.webp 1280w`,
     sizes,
     width: 1280,
     height: 853,

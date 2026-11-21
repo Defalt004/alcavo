@@ -119,11 +119,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="modulepreload" href="/assets/system.js" />
         <link rel="modulepreload" href="/assets/motion/motion.js" />
         <link rel="modulepreload" href="/assets/layout/layout.js" />
-        <link rel="modulepreload" href="/assets/moments/moments.js" />
-        <link rel="modulepreload" href="/assets/moments/lib.js" />
-        <link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js" />
-        <link rel="modulepreload" href="/assets/diagrams/mount.js" />
-        <link rel="modulepreload" href="/assets/diagrams/diagram.js" />
       </head>
       <body>
         {children}
