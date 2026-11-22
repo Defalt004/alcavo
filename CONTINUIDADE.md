@@ -5,7 +5,7 @@ Atualizado em 20/11/2026.
 ## Estado atual
 
 - `site01/` é a landing page de **Alcavo**, nome provisório, para gestão de anúncios no Meta, Google e TikTok. Atende lojas e marcas no Brasil. O principal contato é pelo WhatsApp.
-- O [cartão do site]((link interno do Notion removido)) está **Em revisão**. O campo de URL publicada estava vazio na consulta de 20/11. Use o [quadro por status]((link interno do Notion removido)) para acompanhar as demandas.
+- O Alcavo está publicado para teste em [alcavo.vercel.app](https://alcavo.vercel.app/). A [ficha do site]((link interno do Notion removido)) e o [quadro por status]((link interno do Notion removido)) registram a implantação em produção de 20/11.
 - O Next.js com App Router, React, TypeScript e Tailwind gera uma exportação estática em `out/`. Em `site01/`, use `npm run dev` para desenvolvimento, `npm run lint` para lint e `npm run build` para gerar o site. Depois do build, `npm run preview` serve a exportação na porta 4173. Edite o código-fonte em `app/`.
 - A direção original usa cinza-pedra, vinho, Newsreader e Hanken Grotesk. O usuário pediu menos saturação nas duas áreas destacadas. Planos e relatório semanal agora usam fundos claros, grafite e acento discreto. Preserve a legibilidade e o destaque do plano Crescimento.
 
@@ -24,9 +24,9 @@ Atualizado em 20/11/2026.
 
 | Demanda | Estado e próximo passo |
 | --- | --- |
-| [Revisão no computador e no celular]((link interno do Notion removido)) | **Em revisão.** Validar a abertura dos CTAs no WhatsApp e conferir com movimento reduzido. O verificador visual encerrou ao iniciar o navegador na última tentativa registrada no cartão. O estado local do gate continua `open` em `.taste-skill/gate.json`. |
-| [Revisão defensiva de segurança]((link interno do Notion removido)) | **Em revisão.** Quando a hospedagem estiver definida, conferir HTTPS, cabeçalhos HTTP, CSP aplicada aos recursos e acesso aos arquivos internos. A revisão local já consta no cartão. |
-| [Guia de entrega]((link interno do Notion removido)) | Antes de publicar, confirmar marca, preços e fotos. Os valores atuais do esboço são R$ 1.490, R$ 2.890 e R$ 4.690 por mês, com verba de mídia à parte. Substituir os exemplos de prova social por material real aprovado ou retirar a seção. Confirmar a URL no ar antes de registrá-la no Notion. |
+| [Revisão no computador e no celular]((link interno do Notion removido)) | O navegador confirmou desktop e celular na versão publicada. Restam a emulação de movimento reduzido, a abertura do destino do WhatsApp e o verificador visual automatizado. |
+| [Revisão defensiva de segurança]((link interno do Notion removido)) | HTTPS, cabeçalhos, CSP em uso e resposta 404 para `.git/HEAD` conferidos em produção. Repetir `npm audit` quando o ambiente acessar o registro npm. |
+| [Guia de entrega]((link interno do Notion removido)) | Para o lançamento comercial, confirmar materiais definitivos e substituir os exemplos por cases reais aprovados ou retirar a seção. Os valores aprovados para o teste são R$ 1.490, R$ 2.890 e R$ 4.690 por mês, com verba à parte. |
 
 ## Leituras para a próxima demanda
 
@@ -43,6 +43,17 @@ Atualizado em 20/11/2026.
 - **20/11/2026 · Continuidade.** Codex consultou os cartões do Notion e conferiu os arquivos locais, a configuração de exportação, o estado do gate e a instalação da skill. Adicionou o ponto de entrada do Claude Code na raiz e conectou este registro às instruções do site. A conferência desta demanda é documental. Os resultados de navegador e segurança acima vieram dos cartões.
 
 - **Prévia na Vercel.** A exportação estática de `site01/out/` foi conferida e o acesso à conta Vercel foi validado. A próxima decisão é usar GitHub primeiro ou enviar a prévia diretamente. A implementação atual dispensa banco de dados e Supabase. Na URL de teste, verificar a proteção da prévia, HTTPS e cabeçalhos. Acompanhe no [cartão do Notion]((link interno do Notion removido)).
+
+### Publicação de teste em produção · 20/11/2026
+
+- [Cartão Publicar Alcavo na Vercel]((link interno do Notion removido)). O teste usa o site completo em modo produção, com nome, preços e conteúdo demonstrativo da versão aprovada. O site é estático e o contato é encaminhado pelo WhatsApp.
+- O projeto `alcavo` já existia na Vercel, inicialmente sem deploy. O GitHub confirmou que `Defalt004/alcavo` é privado e ainda está vazio. O terminal não resolveu `github.com` nem `api.vercel.com`. Para realizar o teste, a exportação segue diretamente para a Vercel, com upload por SHA-1 dos arquivos publicados.
+- Foi adicionado `vercel.json` com CSP, proteção contra enquadramento, `nosniff`, política de referência, restrições de permissões e `X-Robots-Tag: noindex` para o teste. A CSP permite os scripts e estilos inline usados pela exportação e limita os demais recursos às origens necessárias.
+- O Turbopack não avançou após iniciar a compilação. `npm run build -- --webpack` passou após mover a saída prévia para uma pasta ignorada pelo Git. O lint passou com oito avisos preexistentes. A exportação preparada inclui a página, créditos, recursos do Next.js e dependências visuais utilizadas. A inspeção local não encontrou source maps, arquivos de ambiente ou chaves no pacote, nem correspondências aos padrões de credenciais pesquisados no código. O `npm audit` desta sessão não alcançou o registro npm por DNS. O resultado sem vulnerabilidades no cartão pertence à revisão anterior.
+- Referências consultadas nesta sessão: [guia de Mayk Brito](https://maykbrito.dev/blog/seguran-a-para-vibe-code-apps-guia-completo/), [procedimento local](../SEGURANCA-WEB.md), [OWASP ASVS](https://owasp.org/projects/asvs/), guia local de exportação estática do Next.js e [configuração da Vercel](https://vercel.com/docs/project-configuration). Sessões, banco, uploads, IA, checkout e limitação de endpoints de aplicação não se aplicam à versão estática.
+- A Vercel concluiu o deploy `dpl_97MZSVuqNJdXM3xV3UcQtm4CSQhp` com 90 arquivos. Página e créditos retornaram HTTP 200. As rotas `/.git/HEAD`, `/.env` e `/vercel.json` retornaram 404. A resposta da página confirmou HSTS, CSP, `nosniff`, proteção de enquadramento, política de referência, permissões e `noindex`.
+- No navegador em 1440 e 390 px, três planos apareceram sem rolagem horizontal, sem imagens quebradas e sem erros no console. O FAQ expandiu no desktop, o menu móvel abriu e fechou e os sete destinos do WhatsApp estavam presentes. As regras de movimento reduzido foram conferidas no CSS carregado. A emulação e o fluxo externo do WhatsApp ficaram pendentes. A auditoria visual automatizada encerrou na inicialização do Chrome e o gate estava inativo nesta operação.
+- Próximo passo para entregas futuras: enviar o código-fonte ao repositório privado quando houver acesso Git e vinculá-lo ao projeto Vercel se o deploy automático for desejado. O teste atual foi publicado diretamente a partir da exportação estática.
 
 ## Ao concluir ou pausar uma demanda
 

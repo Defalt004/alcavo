@@ -96,8 +96,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           property="og:description"
           content="Anúncios no Meta, no Google e no TikTok com relatório semanal. Planos a partir de R$ 1.490 por mês."
         />
-        {/* trocar por URL absoluta (https://[domínio]/share.jpg) quando o domínio existir */}
-        <meta property="og:image" content="/share.jpg" />
+        <meta property="og:image" content="https://alcavo.vercel.app/share.jpg" />
+        <meta property="og:url" content="https://alcavo.vercel.app/" />
         <meta name="twitter:card" content="summary_large_image" />
         {/* <link rel="canonical" href="https://[domínio da marca]/"> quando o domínio existir */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
