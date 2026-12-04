@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Alcavo: gestão de anúncios para lojas e marcas",
   description:
     "Campanhas no Meta, no Google e no TikTok para lojas virtuais, lojas físicas e marcas de todo o Brasil, com relatório semanal no WhatsApp. Planos a partir de R$ 1.490 por mês.",
+  alternates: { canonical: "https://alcavo.vercel.app/" },
   icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
 };
 
