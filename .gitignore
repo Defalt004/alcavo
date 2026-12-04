@@ -47,3 +47,11 @@ next-env.d.ts
 
 # perfil temporário do navegador do verificador da Taste Skill
 .taste-skill/chrome-check/
+
+# segurança: nunca versionar segredos, mapas de código nem artefatos internos
+.env
+.env.*
+!.env.example
+.taste-skill/
+.superpowers/
+.vercel/
