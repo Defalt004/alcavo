@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# Alcavo · Gestão de Anúncios
 
-First, run the development server:
+**Landing page de um serviço de gestão de anúncios no Meta, no Google e no TikTok para lojas e marcas, com relatório semanal no WhatsApp.**
+
+[![Ver o site](https://img.shields.io/badge/ver_o_site-alcavo.vercel.app-7A2E3A?style=for-the-badge)](https://alcavo.vercel.app)
+
+![Next.js](https://img.shields.io/badge/Next.js_App_Router-000?logo=nextdotjs&logoColor=fff)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=fff)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+
+<img src="public/share.jpg" alt="Capa da landing da Alcavo, gestão de anúncios" width="820">
+
+</div>
+
+## O que é
+
+O primeiro site do portfólio: a página da Alcavo como agência de anúncios. Ela explica onde os anúncios aparecem, para quem o serviço serve, quanto custa e como é o acompanhamento, e leva a conversa para o WhatsApp.
+
+## Seções
+
+- **Onde seus anúncios aparecem:** Meta Ads, Google Ads e TikTok Ads.
+- **Para lojas virtuais, lojas físicas e serviços.**
+- **Como funciona**, com animação do passo a passo.
+- **O que está incluso** e uma prévia animada do **relatório semanal**.
+- **Planos e preços** (três planos, com destaque para o Crescimento).
+- **Perguntas frequentes**, **resultados de clientes** e chamada final.
+
+## Destaques técnicos
+
+- Next.js com App Router, TypeScript e Tailwind, exportado como **site estático** em `out/`.
+- Movimento em CSS (`app/motion.css`) e componentes animados por seção em `app/sections/`.
+- Tailwind com `source(none)` para não colidir com as classes do kit visual.
+- Metadados de compartilhamento com URL absoluta, `robots.txt`, `sitemap.xml`, CSP e cabeçalhos de segurança no `vercel.json`.
+
+## Como rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # desenvolvimento em http://localhost:3000
+npm run build      # gera o site estático em out/
+npm run preview    # serve out/ na porta 4173
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estrutura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/page.tsx        seções, textos, planos e links do WhatsApp
+app/layout.tsx      metadados, fontes, tokens globais e CSP
+app/landing.css     layout e paleta
+app/motion.css      movimento
+app/sections/       como funciona, incluso e relatório (com animações)
+public/credits.html créditos das fotos de apoio
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Créditos
 
-## Learn More
+Fotos de apoio provisórias, com autor e licença em `public/credits.html`. Fontes Newsreader e Hanken Grotesk.
 
-To learn more about Next.js, take a look at the following resources:
+## Licença
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O código está sob a [licença MIT](LICENSE). A marca Alcavo, os textos e as imagens pertencem ao autor.
