@@ -45,6 +45,30 @@ npm run preview    # serve out/ na porta 4173
 npm run lint
 ```
 
+## Como abrir
+
+No Windows, dê dois cliques em **`Abrir Alcavo.cmd`**. Ele confere o Node.js, instala as dependências e compila o site se for preciso, sobe um servidor local e abre o navegador em `http://127.0.0.1:4173/`.
+
+Pelo terminal: `npm run build` e depois `npm start` (ou `npm run preview`). Os dois usam `scripts/serve.mjs`, um servidor estático em Node puro, sem baixar pacote na hora. Porta diferente: `PORT=5000 npm start`.
+
+## Como encerrar
+
+Feche a janela do `Abrir Alcavo.cmd` (ou aperte `Ctrl+C` no terminal).
+
+## Testes
+
+```bash
+npm run lint
+npm run build -- --webpack
+npm run test:smoke   # teste de fumaça no navegador (Python + Playwright)
+```
+
+O teste de fumaça abre o site em 1440x900, em 390x844 com toque e com movimento reduzido. Confere status 200, título, um único H1, links do WhatsApp, ausência de erros no console e a abertura de uma pergunta do FAQ. Precisa de `pip install playwright` e `playwright install chromium`. Usa o servidor da porta 4173 se já estiver no ar, ou `SMOKE_URL`; sem nenhum dos dois, sobe `scripts/serve.mjs` sozinho (exige `out/` compilado).
+
+## CI
+
+`.github/workflows/ci.yml` roda em push na `main` e em pull requests, com permissão só de leitura: `npm ci`, `npm run lint` e `npm run build -- --webpack` (o mesmo comando da Vercel) em Node 22. Sem segredos e sem deploy. O teste de fumaça fica de fora do CI e roda localmente.
+
 ## Estrutura
 
 ```
