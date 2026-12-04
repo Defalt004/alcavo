@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:smoke": "python -P tests-browser/smoke.py"
   },
   "dependencies": {
     "next": "16.4.6",
